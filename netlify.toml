@@ -1,0 +1,15 @@
+# Netlify deployment config for the DellType Next.js app.
+# Netlify auto-installs @netlify/plugin-nextjs when it detects Next.js, which
+# handles routing, the Image CDN, headers from next.config.mjs, and ISR/SSR.
+
+[build]
+  command = "npm run build"
+  # Do NOT set `publish` for a non-static-export Next.js site — the plugin
+  # wires up the correct output directory itself.
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
